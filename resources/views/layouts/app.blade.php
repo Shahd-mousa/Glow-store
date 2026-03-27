@@ -18,39 +18,30 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top glow-nav shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('home') }}">
-                <i class="bi bi-stars text-primary"></i> Glow Store
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm py-3 bg-white">
+        <div class="container-fluid px-2 px-lg-5">
+            <a class="navbar-brand fw-bold fs-3 text-dark mb-0 d-flex align-items-center" href="{{ route('home') }}">
+                <i class="bi bi-stars text-primary me-2"></i> Glow Store
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-                    <li class="nav-item">
-                        <a class="nav-link nav-hover {{ request()->is('/') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-hover {{ request()->is('category/skincare') ? 'active' : '' }}" href="{{ route('category.show', 'skincare') }}">Skincare</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-hover {{ request()->is('category/body-care') ? 'active' : '' }}" href="{{ route('category.show', 'body-care') }}">Body Care</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-hover {{ request()->is('category/makeup') ? 'active' : '' }}" href="{{ route('category.show', 'makeup') }}">Makeup</a>
-                    </li>
-                </ul>
-                <form class="d-flex ms-lg-3 mt-3 mt-lg-0" action="{{ route('home') }}#products" method="GET">
+                <form class="d-flex mx-lg-auto mt-3 mt-lg-0 flex-grow-1 px-lg-4" style="max-width: 800px;" action="{{ route('home') }}" method="GET">
                     <div class="input-group">
-                        <input class="form-control rounded-start-pill py-2 shadow-sm border-light" type="search" name="search" placeholder="Search skincare, body care..." aria-label="Search" value="{{ request('search') }}">
-                        <button class="btn btn-primary rounded-end-pill px-3 shadow-none" type="submit"><i class="bi bi-search"></i></button>
+                        <input class="form-control rounded-start-pill py-2 shadow-sm border-light" type="search" name="search" placeholder="What are you looking for?" aria-label="Search" value="{{ request('search') }}">
+                        <button class="btn btn-primary rounded-end-pill px-4 shadow-none border-0" type="submit"><i class="bi bi-search text-white"></i></button>
                     </div>
                 </form>
-                <div class="d-flex align-items-center ms-lg-3 mt-3 mt-lg-0">
-                    <button class="btn btn-outline-primary d-flex align-items-center gap-2 cart-btn rounded-pill border-0 shadow-sm" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
-                        <i class="bi bi-cart3"></i>
-                        <span class="cart-count badge bg-primary text-white rounded-pill">0</span>
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item d-none d-lg-block">
+                        <a class="nav-link text-dark fw-bold" href="#">Log In <i class="bi bi-person ms-1"></i></a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center ms-lg-3 mt-3 mt-lg-0 border-start ps-lg-3">
+                    <button class="btn btn-outline-primary d-flex align-items-center gap-2 rounded-pill shadow-sm fw-bold border-1 px-3" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        Cart <i class="bi bi-cart3 fs-5"></i>
+                        <span class="cart-count badge bg-primary text-white rounded-circle">0</span>
                     </button>
                 </div>
             </div>

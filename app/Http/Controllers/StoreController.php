@@ -268,6 +268,75 @@ class StoreController extends Controller
             'image' => 'data:image/avif;base64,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',
             'description' => 'باليت ظلال عيون بألوان دافئة تناسب جميع المناسبات.'
         ]
+        ,
+        // Electronics
+        [
+            'id' => 33,
+            'name' => 'Wireless Noise-Canceling Headphones',
+            'category' => 'Electronics',
+            'price' => 1200.00,
+            'image' => 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800',
+            'description' => 'High-quality wireless headphones with active noise cancellation.'
+        ],
+        [
+            'id' => 34,
+            'name' => 'Smart Watch Series X',
+            'category' => 'Electronics',
+            'price' => 850.00,
+            'image' => 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800',
+            'description' => 'Fitness tracker and smart watch with heart rate monitor.'
+        ],
+        // Fashion
+        [
+            'id' => 35,
+            'name' => 'Classic Leather Tote Bag',
+            'category' => 'Fashion',
+            'price' => 350.00,
+            'image' => 'https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=800',
+            'description' => 'Elegant and spacious leather tote bag for everyday use.'
+        ],
+        [
+            'id' => 36,
+            'name' => 'Men\'s Casual Sneakers',
+            'category' => 'Fashion',
+            'price' => 450.00,
+            'image' => 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&q=80&w=800',
+            'description' => 'Comfortable and stylish sneakers suitable for walking.'
+        ],
+        // Fragrances
+        [
+            'id' => 37,
+            'name' => 'Midnight Rose Perfume 50ml',
+            'category' => 'Fragrances',
+            'price' => 700.00,
+            'image' => 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=800',
+            'description' => 'A sweet and floral fragrance for special evenings.'
+        ],
+        [
+            'id' => 38,
+            'name' => 'Ocean Breeze Cologne 100ml',
+            'category' => 'Fragrances',
+            'price' => 500.00,
+            'image' => 'https://images.unsplash.com/photo-1563170351-be82bc888aa4?auto=format&fit=crop&q=80&w=800',
+            'description' => 'Fresh and aquatic scent perfect for daily wear.'
+        ],
+        // Home & Kitchen
+        [
+            'id' => 39,
+            'name' => 'Ceramic Non-Stick Pan Set',
+            'category' => 'Home-Kitchen',
+            'price' => 850.00,
+            'image' => 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800',
+            'description' => 'Durable non-stick pan set, safe for all stove types.'
+        ],
+        [
+            'id' => 40,
+            'name' => 'Aromatherapy Diffuser & Humidifier',
+            'category' => 'Home-Kitchen',
+            'price' => 250.00,
+            'image' => 'https://images.unsplash.com/photo-1608514101908-11116c9688df?auto=format&fit=crop&q=80&w=800',
+            'description' => 'Relaxing oil diffuser with LED lights and auto-shutoff.'
+        ]
     ];
 
     public function index(Request $request)

@@ -1,45 +1,91 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- Hero Section -->
-<section class="hero-section text-center position-relative d-flex align-items-center mb-5 overflow-hidden">
-    <div class="hero-overlay position-absolute w-100 h-100"></div>
-    <div class="container hero-content position-relative mt-5 pt-5 pb-5">
-        <h1 class="display-3 fw-bold mb-3 hero-title animate-up">Discover Your Radiant Skin</h1>
-        <p class="lead mb-4 fw-light text-muted w-75 mx-auto animate-up delay-1">Premium skincare products designed to enhance your natural beauty and nourish your skin deeply.</p>
-        <a href="#products" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg hover-scale animate-up delay-2">Shop Collection</a>
-    </div>
-</section>
 
-<!-- Featured Products Section -->
-<section id="products" class="container pb-5 z-index-1">
-    <div class="text-center mb-5">
-        @if($searchQuery)
-            <h2 class="fw-bold section-title">Search Results for "{{ $searchQuery }}"</h2>
-        @else
-            <h2 class="fw-bold section-title">Featured Products</h2>
-        @endif
-        <div class="underline-glow mx-auto mt-2"></div>
-        @if(!$searchQuery)
-            <p class="text-muted mt-3">Our most loved essentials for your daily routine.</p>
-        @endif
-    </div>
+<!-- Main Content Area with Sidebar Dashboard -->
+<div class="container-fluid px-lg-4 pb-5 pt-4" style="margin-top: 80px;">
 
-    @if($groupedProducts->isEmpty())
-        <div class="text-center py-5">
-            <h4 class="text-muted">No products found for your search.</h4>
-            <a href="{{ route('home') }}" class="btn btn-outline-primary mt-3 rounded-pill px-4">View All Products</a>
-        </div>
-    @else
-        <!-- Products by Category -->
-        @foreach($groupedProducts as $categoryName => $products)
-            <div class="category-section mb-5 pb-3" id="{{ Str::slug($categoryName) }}">
-                <div class="d-flex align-items-center mb-4">
-                    <h3 class="fw-bold mb-0 me-3" style="color: var(--primary-dark);">
-                        <i class="bi bi-stars"></i> {{ $categoryName }}
-                    </h3>
-                    <div class="flex-grow-1 border-bottom" style="opacity: 0.2"></div>
+    <!-- Optional Noon-like Top Banners -->
+    @if(!$searchQuery)
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-primary rounded-3 p-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <h2 class="fw-bold text-dark mb-1">Mega Sale is Here!</h2>
+                    <p class="mb-0 text-dark fs-5">Up to 70% off on electronics, beauty, fashion, and more.</p>
                 </div>
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=200" alt="Sale" class="rounded-3 shadow-sm d-none d-md-block" style="height: 100px; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+    @endif
+
+    <div class="row">
+        <!-- Dashboard / Sidebar -->
+        <aside class="col-lg-2 d-none d-lg-block mb-4">
+            <div class="category-dashboard p-3 bg-white rounded-2 shadow-sm border h-100">
+                <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.8rem; color: #7e859b;">Categories</h6>
+                <ul class="nav flex-column mb-4 category-list" style="font-size: 0.9rem;">
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded fw-medium" href="{{ route('home') }}">All Products</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('category.show', 'skincare') }}">Skincare</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('category.show', 'body-care') }}">Body Care</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('category.show', 'makeup') }}">Makeup</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('category.show', 'electronics') }}">Electronics</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('category.show', 'fashion') }}">Fashion</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('category.show', 'fragrances') }}">Fragrances</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('category.show', 'home-kitchen') }}">Home & Kitchen</a></li>
+                </ul>
+
+                <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.8rem; color: #7e859b;">Filters</h6>
+                <div class="mb-3 border-bottom pb-3">
+                    <strong class="d-block mb-2 text-dark" style="font-size:0.9rem;">Price</strong>
+                    <div class="form-check">
+                        <input class="form-check-input shadow-none" type="checkbox" value="" id="price1">
+                        <label class="form-check-label text-muted" style="font-size:0.85rem;" for="price1">Under $50</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input shadow-none" type="checkbox" value="" id="price2">
+                        <label class="form-check-label text-muted" style="font-size:0.85rem;" for="price2">$50 to $150</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input shadow-none" type="checkbox" value="" id="price3">
+                        <label class="form-check-label text-muted" style="font-size:0.85rem;" for="price3">$150+</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <strong class="d-block mb-2 text-dark" style="font-size:0.9rem;">Fulfillment</strong>
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input shadow-none me-2 mt-0" type="checkbox" value="" id="express" checked>
+                        <label class="form-check-label fw-bold fst-italic m-0" style="font-size:0.85rem; color: var(--primary);" for="express">Glow <span class="text-dark">Express</span></label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Listing Area -->
+        <main class="col-lg-10">
+            @if($searchQuery)
+                <div class="bg-white p-3 rounded-2 shadow-sm border mb-4">
+                    <h5 class="fw-bold mb-0 text-dark">Search Results for "{{ $searchQuery }}"</h5>
+                </div>
+            @endif
+
+            @if($groupedProducts->isEmpty())
+                <div class="text-center py-5 bg-white rounded-2 border">
+                    <h4 class="text-muted">No products found for your search.</h4>
+                    <a href="{{ route('home') }}" class="btn btn-primary mt-3 px-4">View All Products</a>
+                </div>
+            @else
+                <!-- Products by Category -->
+                @foreach($groupedProducts as $categoryName => $products)
+                    <div class="category-section mb-5" id="{{ Str::slug($categoryName) }}">
+                        <div class="d-flex align-items-center mb-3 bg-white p-3 rounded-2 shadow-sm border">
+                            <h4 class="fw-bold mb-0 text-dark">
+                                {{ $categoryName }}
+                            </h4>
+                            <a href="{{ route('category.show', Str::slug($categoryName)) }}" class="ms-auto btn btn-sm btn-outline-dark fw-bold px-3">View All</a>
+                        </div>
                 <div class="row g-2 g-md-3 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5">
                 @foreach($products as $product)
                     <div class="col product-item">
@@ -82,5 +128,7 @@
             </div>
         @endforeach
     @endif
-</section>
+        </main>
+    </div>
+</div>
 @endsection

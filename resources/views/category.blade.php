@@ -1,24 +1,63 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container mt-5 pt-5 pb-5 z-index-1">
+<div class="container-fluid px-lg-4 pb-5 pt-4" style="margin-top: 80px;">
     
     <!-- Breadcrumb -->
-    <nav aria-label="breadcrumb" class="mb-5 pt-3">
-        <ol class="breadcrumb">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white p-3 rounded-2 shadow-sm border mb-0">
             <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-decoration-none text-muted">Home</a></li>
-            <li class="breadcrumb-item active text-dark fw-medium" aria-current="page">{{ $categoryName }}</li>
+            <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">{{ $categoryName }}</li>
         </ol>
     </nav>
 
-    <div class="text-center mb-5">
-        <h2 class="fw-bold section-title"><i class="bi bi-stars text-primary"></i> {{ $categoryName }} Products</h2>
-        <div class="underline-glow mx-auto mt-2"></div>
-        <p class="text-muted mt-3">Explore our curated collection for {{ $categoryName }}.</p>
-    </div>
+    <div class="row">
+        <!-- Dashboard / Sidebar -->
+        <aside class="col-lg-2 d-none d-lg-block mb-4">
+            <div class="category-dashboard p-3 bg-white rounded-2 shadow-sm border h-100">
+                <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.8rem; color: #7e859b;">Categories</h6>
+                <ul class="nav flex-column mb-4 category-list" style="font-size: 0.9rem;">
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded" href="{{ route('home') }}">All Products</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded {{ request()->is('category/skincare') ? 'fw-bold bg-light' : '' }}" href="{{ route('category.show', 'skincare') }}">Skincare</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded {{ request()->is('category/body-care') ? 'fw-bold bg-light' : '' }}" href="{{ route('category.show', 'body-care') }}">Body Care</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded {{ request()->is('category/makeup') ? 'fw-bold bg-light' : '' }}" href="{{ route('category.show', 'makeup') }}">Makeup</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded {{ request()->is('category/electronics') ? 'fw-bold bg-light' : '' }}" href="{{ route('category.show', 'electronics') }}">Electronics</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded {{ request()->is('category/fashion') ? 'fw-bold bg-light' : '' }}" href="{{ route('category.show', 'fashion') }}">Fashion</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded {{ request()->is('category/fragrances') ? 'fw-bold bg-light' : '' }}" href="{{ route('category.show', 'fragrances') }}">Fragrances</a></li>
+                    <li class="nav-item mb-1"><a class="nav-link text-dark py-1 px-2 rounded {{ request()->is('category/home-kitchen') ? 'fw-bold bg-light' : '' }}" href="{{ route('category.show', 'home-kitchen') }}">Home & Kitchen</a></li>
+                </ul>
 
-    <!-- Products Grid -->
-    <div class="row g-2 g-md-3 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5">
+                <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.8rem; color: #7e859b;">Filters</h6>
+                <div class="mb-3 border-bottom pb-3">
+                    <strong class="d-block mb-2 text-dark" style="font-size:0.9rem;">Price</strong>
+                    <div class="form-check">
+                        <input class="form-check-input shadow-none" type="checkbox" value="" id="price1">
+                        <label class="form-check-label text-muted" style="font-size:0.85rem;" for="price1">Under $50</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input shadow-none" type="checkbox" value="" id="price2">
+                        <label class="form-check-label text-muted" style="font-size:0.85rem;" for="price2">$50 to $150</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input shadow-none" type="checkbox" value="" id="price3">
+                        <label class="form-check-label text-muted" style="font-size:0.85rem;" for="price3">$150+</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Listing Area -->
+        <main class="col-lg-10">
+            <div class="category-section mb-5">
+                <div class="d-flex align-items-center mb-3 bg-white p-3 rounded-2 shadow-sm border">
+                    <h4 class="fw-bold mb-0 text-dark">
+                        {{ $categoryName }}
+                    </h4>
+                    <span class="ms-3 text-muted small">{{ count($products) }} Products</span>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="row g-2 g-md-3 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5">
         @foreach($products as $product)
             <div class="col product-item">
                 <div class="card h-100 product-card border-0 shadow-sm overflow-hidden position-relative rounded-3 bg-white">
@@ -55,7 +94,10 @@
                     </div>
                 </div>
             </div>
-        @endforeach
+                @endforeach
+                </div>
+            </div>
+        </main>
     </div>
 </div>
 @endsection
